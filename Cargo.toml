@@ -1,0 +1,29 @@
+[package]
+name = "sov-storage-proof-verifier"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+autobins = false
+
+[features]
+default = ["cli"]
+cli = ["dep:clap", "dep:jsonrpsee", "dep:tokio"]
+
+[dependencies]
+alloy-primitives = { version = "1.4.1", features = ["serde"] }
+bcs = "0.1.6"
+clap = { version = "4.4.10", features = ["derive"], optional = true }
+jsonrpsee = { version = "0.26", features = ["http-client"], optional = true }
+serde = { version = "1.0.192", features = ["derive"] }
+sha2 = { version = "=0.10.9", default-features = false }
+sov-state = { git = "https://github.com/Sovereign-Labs/sovereign-sdk.git", rev = "726eed04fae32535b59af4840268d30038740e2d" }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"], optional = true }
+
+[[bin]]
+name = "sov-storage-proof-verifier"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[workspace]
